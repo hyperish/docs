@@ -12,7 +12,7 @@
 
 | 위치 | 확정한 내용 | 원문 |
 |---|---|---|
-| 공통 #1 | Opale은 GPU 연산 기반 렌더링 엔진입니다. C4D급 렌더링과 실시간 동시성을 목표로 하며, 어댑터는 Vulkan·D3D·Metal·WebGPU 네 가지입니다(2026-12-01, 2026-11-26의 3D 뷰포트 범위를 대체). 두 목표의 측정 기준, `wgpu` 기반 어댑터 구현, D3D12 한정, 단계 계획도 같은 날 승인했고 기준 렌더러는 WebGPU입니다. 대상은 크로스플랫폼과 범용성이고, 실제에 가까운 표현을 기존의 몇 배 효율로 저사양 컴퓨터에서도 돌게 만드는 것이 목표입니다(2026-12-01). | [제품 범위](https://github.com/hyperish/opale/blob/main/docs/00-overview.md) |
+| 공통 #1 | Opale은 GPU 연산 기반 렌더링 엔진입니다. C4D급 렌더링과 실시간 동시성을 목표로 하며, 어댑터는 Vulkan·D3D·Metal·WebGPU 네 가지입니다(2026-12-01, 2026-11-26의 3D 뷰포트 범위를 대체). 두 목표의 측정 기준, `wgpu` 기반 어댑터 구현, D3D12 한정, 단계 계획도 같은 날 승인했고 기준 렌더러는 WebGPU입니다. 대상은 크로스플랫폼과 범용성이고, 실제에 가까운 표현을 기존의 몇 배 효율로 저사양 컴퓨터에서도 돌게 만드는 것이 목표입니다. 저사양의 기준은 노트북 내장 그래픽입니다(2026-12-01). | [제품 범위](https://github.com/hyperish/opale/blob/main/docs/00-overview.md) |
 | hyve #1 | 상태 보존 재시작과 옵트인 네이티브 바이너리 핫패치의 적용 조건을 정했습니다. | [개발 리로드](https://github.com/hyperish/hyve/blob/main/docs/01-dx-and-dsl.md#dev-reload) |
 | orbic #1 | Orbic은 네이티브 HTTP 서버를 제공하고, 앱 운영자가 배포 환경을 선택합니다. 파일 저장은 선택형 어댑터입니다. | [배포와 파일 저장](https://github.com/hyperish/orbic/blob/main/docs/03-adapters-and-pipeline.md#deployment-storage) |
 | serge #1 | 네이티브 동일 디바이스 합성, CPU 픽셀, 웹 캔버스 슬롯을 정했습니다. | [뷰포트 v1](https://github.com/hyperish/serge/blob/main/docs/03-adapters-and-pipeline.md#viewport-v1) |
@@ -21,7 +21,7 @@
 결정표 밖에서 Phase 2로 미룬 세 가지 설계도 같은 날짜에 확정했습니다. [Hyve 검증 문법](https://github.com/hyperish/hyve/blob/main/docs/02-architecture.md#validation-rules) · [Orbic HTTP/2·TLS 종단](https://github.com/hyperish/orbic/blob/main/docs/03-adapters-and-pipeline.md#http-origin) · [개발 캐시 하네스](https://github.com/hyperish/orbic/blob/main/docs/01-dx-and-dsl.md#dev-cache)
 
 - **`opale`의 대상: 크로스플랫폼, 범용성** (2026-12-01)
-  - 이유 및 내용: 사용자가 "대상이 크로스플랫폼, 범용성인데"라고 밝히고, 같은 날 이어서 "실제 real world에 가까운 질감표현과 섬세함, 빛기능, 물리 법칙, 시뮬레이션들을 기존의 몇배는 더 효율적이고 가볍고 빠르고 똥컴에서도 돌아갈 수준으로 경험적으로 만들라고"라고 정함. 두 문장을 함께 Opale의 목표로 기록함. "물리 법칙, 시뮬레이션들"이 가리키는 범위, "경험적으로"의 뜻, 비교 대상인 "기존"과 "똥컴"의 기준은 문장에 적혀 있지 않아 Opale 문서에 **미정**으로 둠. 운영체제·브라우저·프로세서 목록과 효율을 재는 방법은 **제안**으로 둠 (`opale/docs/00` §1.1, `04`, `05`)
+  - 이유 및 내용: 사용자가 "대상이 크로스플랫폼, 범용성인데"라고 밝히고, 같은 날 이어서 "실제 real world에 가까운 질감표현과 섬세함, 빛기능, 물리 법칙, 시뮬레이션들을 기존의 몇배는 더 효율적이고 가볍고 빠르고 똥컴에서도 돌아갈 수준으로 경험적으로 만들라고"라고 정함. 두 문장을 함께 Opale의 목표로 기록함. "똥컴"의 기준은 사용자가 같은 날 "똥컴기준 노트북 내장그래픽으로 바꿔줘"라고 정함(직전에 말한 "gtx 1060정도"를 대체). "물리 법칙, 시뮬레이션들"이 가리키는 범위, "경험적으로"의 뜻, 비교 대상인 "기존"은 문장에 적혀 있지 않아 Opale 문서에 **미정**으로 둠. 운영체제·브라우저·프로세서 목록과 효율을 재는 방법은 **제안**으로 둠 (`opale/docs/00` §1.1, `04`, `05`)
 - **`opale` 제안 승인과 기준 렌더러** (2026-12-01)
   - 이유 및 내용: 사용자가 "기준 렌더러는 WebGPU로하고 나머진 권고대로 승인"이라고 결정함. Opale 문서의 제안(C4D급 렌더링의 측정 기준, 실시간 동시성의 정의, 네 어댑터를 `serge`와 같은 `wgpu` 위에 두는 구현, D3D를 D3D12로 한정, WebGPU 기본 한도를 기준 경로로 삼는 원칙, 네 단계 계획)을 확정으로 바꿈. 이미지 검증의 기준 렌더러는 외부 렌더러가 아니라 Opale의 WebGPU 어댑터임. 이 결정 뒤에 새로 생긴 항목은 Opale 문서에 제안으로 표시함 (`opale/docs/00`~`05`)
 - **`opale` 제품 범위 재정의** (2026-12-01)
