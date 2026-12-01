@@ -1,6 +1,6 @@
 # 07. 공통 결정 기록
 
-> 기준일 2026-11-26 · 결정은 **확정**이며, 이전 기록의 제안과 구현 상태는 각 항목에 표시합니다.
+> 기준일 2026-12-01 · 결정은 **확정**이며, 이전 기록의 제안과 구현 상태는 각 항목에 표시합니다.
 
 제품별 계약은 소유 레포 문서를 기준으로 합니다. 아래 색인은 2026-11-24에 보류한 다섯 결정을 닫은 기록입니다.
 
@@ -12,13 +12,16 @@
 
 | 위치 | 확정한 내용 | 원문 |
 |---|---|---|
-| 공통 #1 | Opale의 첫 제품은 앱·에디터용 실시간 3D 뷰포트입니다. | [제품 범위](https://github.com/hyperish/opale/blob/main/docs/00-overview.md) |
+| 공통 #1 | Opale은 GPU 연산 기반 렌더링 엔진입니다. C4D급 렌더링과 실시간 동시성을 목표로 하며, 어댑터는 Vulkan·D3D·Metal·WebGPU 네 가지입니다(2026-12-01, 2026-11-26의 3D 뷰포트 범위를 대체). 두 목표의 측정 기준과 어댑터 구현 방식은 Opale 문서의 제안입니다. | [제품 범위](https://github.com/hyperish/opale/blob/main/docs/00-overview.md) |
 | hyve #1 | 상태 보존 재시작과 옵트인 네이티브 바이너리 핫패치의 적용 조건을 정했습니다. | [개발 리로드](https://github.com/hyperish/hyve/blob/main/docs/01-dx-and-dsl.md#dev-reload) |
 | orbic #1 | Orbic은 네이티브 HTTP 서버를 제공하고, 앱 운영자가 배포 환경을 선택합니다. 파일 저장은 선택형 어댑터입니다. | [배포와 파일 저장](https://github.com/hyperish/orbic/blob/main/docs/03-adapters-and-pipeline.md#deployment-storage) |
 | serge #1 | 네이티브 동일 디바이스 합성, CPU 픽셀, 웹 캔버스 슬롯을 정했습니다. | [뷰포트 v1](https://github.com/hyperish/serge/blob/main/docs/03-adapters-and-pipeline.md#viewport-v1) |
 | serge #2 | 프로덕션 번들·SSR 스트림과 옵트인 웹뷰의 상태·이벤트 복구 절차를 정했습니다. | [서빙 v1](https://github.com/hyperish/serge/blob/main/docs/03-adapters-and-pipeline.md#bundle-v1) · [웹뷰 v1](https://github.com/hyperish/serge/blob/main/docs/03-adapters-and-pipeline.md#webview-v1) |
 
 결정표 밖에서 Phase 2로 미룬 세 가지 설계도 같은 날짜에 확정했습니다. [Hyve 검증 문법](https://github.com/hyperish/hyve/blob/main/docs/02-architecture.md#validation-rules) · [Orbic HTTP/2·TLS 종단](https://github.com/hyperish/orbic/blob/main/docs/03-adapters-and-pipeline.md#http-origin) · [개발 캐시 하네스](https://github.com/hyperish/orbic/blob/main/docs/01-dx-and-dsl.md#dev-cache)
+
+- **`opale` 제품 범위 재정의** (2026-12-01)
+  - 이유 및 내용: 사용자가 Opale을 "뷰포트가 아니라 GPU 연산 기반 렌더링 엔진"으로 정하고, C4D급 렌더링과 실시간 동시성을 함께 챙기는 라이브러리이며 어댑터는 Vulkan·D3D·Metal·WebGPU 네 가지를 지원 목표로 한다고 밝힘. 2026-11-26에 공통 #1로 확정한 "앱·에디터용 실시간 3D 뷰포트" 범위는 이 방향과 달라 대체함. GPU 크레이트 포크를 `serge` 한 벌로 두는 2026-11-24 경계와 `serge` 외부 뷰포트 v1 계약은 그대로 유지함. 두 목표의 측정 기준, 어댑터 구현 방식, 단계별 완료 기준은 Opale 문서에 **제안**으로 둠 (`docs/00`, `05` §1, `opale/docs/00`~`05`)
 
 - **로컬 개발 명령 이름 확정** (2026-11-26). 워크스페이스의 로컬 개발 환경은 `hyve dev`로 시작합니다. `hyve-orbic`과 `hyve-serge`도 같은 이름의 `dev` 단계를 제공합니다. 옵션과 실행 동작은 `hyve/docs/01-dx-and-dsl.md` §2에 정의합니다.
 - **구현 전 명세 보강: 보안 규칙 확정** (2026-11-24)
