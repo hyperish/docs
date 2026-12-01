@@ -12,7 +12,7 @@
 
 | 위치 | 확정한 내용 | 원문 |
 |---|---|---|
-| 공통 #1 | Opale은 GPU 연산 기반 렌더링 엔진입니다. C4D급 렌더링과 실시간 동시성을 목표로 하며, 어댑터는 Vulkan·D3D·Metal·WebGPU 네 가지입니다(2026-12-01, 2026-11-26의 3D 뷰포트 범위를 대체). 두 목표의 측정 기준, `wgpu` 기반 어댑터 구현, D3D12 한정, 단계 계획도 같은 날 승인했고 기준 렌더러는 WebGPU입니다. | [제품 범위](https://github.com/hyperish/opale/blob/main/docs/00-overview.md) |
+| 공통 #1 | Opale은 GPU 연산 기반 렌더링 엔진입니다. C4D급 렌더링과 실시간 동시성을 목표로 하며, 어댑터는 Vulkan·D3D·Metal·WebGPU 네 가지입니다(2026-12-01, 2026-11-26의 3D 뷰포트 범위를 대체). 두 목표의 측정 기준, `wgpu` 기반 어댑터 구현, D3D12 한정, 단계 계획도 같은 날 승인했고 기준 렌더러는 WebGPU입니다. 대상은 크로스플랫폼과 범용성입니다(2026-12-01). | [제품 범위](https://github.com/hyperish/opale/blob/main/docs/00-overview.md) |
 | hyve #1 | 상태 보존 재시작과 옵트인 네이티브 바이너리 핫패치의 적용 조건을 정했습니다. | [개발 리로드](https://github.com/hyperish/hyve/blob/main/docs/01-dx-and-dsl.md#dev-reload) |
 | orbic #1 | Orbic은 네이티브 HTTP 서버를 제공하고, 앱 운영자가 배포 환경을 선택합니다. 파일 저장은 선택형 어댑터입니다. | [배포와 파일 저장](https://github.com/hyperish/orbic/blob/main/docs/03-adapters-and-pipeline.md#deployment-storage) |
 | serge #1 | 네이티브 동일 디바이스 합성, CPU 픽셀, 웹 캔버스 슬롯을 정했습니다. | [뷰포트 v1](https://github.com/hyperish/serge/blob/main/docs/03-adapters-and-pipeline.md#viewport-v1) |
