@@ -20,6 +20,8 @@
 
 결정표 밖에서 Phase 2로 미룬 세 가지 설계도 같은 날짜에 확정했습니다. [Hyve 검증 문법](https://github.com/hyperish/hyve/blob/main/docs/02-architecture.md#validation-rules) · [Orbic HTTP/2·TLS 종단](https://github.com/hyperish/orbic/blob/main/docs/03-adapters-and-pipeline.md#http-origin) · [개발 캐시 하네스](https://github.com/hyperish/orbic/blob/main/docs/01-dx-and-dsl.md#dev-cache)
 
+- **`opale`의 대상: 크로스플랫폼, 범용성** (2026-12-01)
+  - 이유 및 내용: 사용자가 "대상이 크로스플랫폼, 범용성인데"라고 밝힘. 문장이 끝나지 않아 이 말로 무엇을 바꾸라는 것인지는 적혀 있지 않음. 두 낱말을 운영체제·브라우저·프로세서와 호스트·장면에 대해 어떻게 읽는지, 그 읽기로 1단계를 점검한 결과는 Opale 문서에 **제안**으로 둠 (`opale/docs/00` §1.1, `04`, `05`)
 - **`opale` 제안 승인과 기준 렌더러** (2026-12-01)
   - 이유 및 내용: 사용자가 "기준 렌더러는 WebGPU로하고 나머진 권고대로 승인"이라고 결정함. Opale 문서의 제안(C4D급 렌더링의 측정 기준, 실시간 동시성의 정의, 네 어댑터를 `serge`와 같은 `wgpu` 위에 두는 구현, D3D를 D3D12로 한정, WebGPU 기본 한도를 기준 경로로 삼는 원칙, 네 단계 계획)을 확정으로 바꿈. 이미지 검증의 기준 렌더러는 외부 렌더러가 아니라 Opale의 WebGPU 어댑터임. 이 결정 뒤에 새로 생긴 항목은 Opale 문서에 제안으로 표시함 (`opale/docs/00`~`05`)
 - **`opale` 제품 범위 재정의** (2026-12-01)
