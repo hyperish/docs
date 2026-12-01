@@ -12,7 +12,7 @@
 
 | 위치 | 확정한 내용 | 원문 |
 |---|---|---|
-| 공통 #1 | Opale은 GPU 연산 기반 렌더링 엔진입니다. C4D급 렌더링과 실시간 동시성을 목표로 하며, 어댑터는 Vulkan·D3D·Metal·WebGPU 네 가지입니다(2026-12-01, 2026-11-26의 3D 뷰포트 범위를 대체). 두 목표의 측정 기준과 어댑터 구현 방식은 Opale 문서의 제안입니다. | [제품 범위](https://github.com/hyperish/opale/blob/main/docs/00-overview.md) |
+| 공통 #1 | Opale은 GPU 연산 기반 렌더링 엔진입니다. C4D급 렌더링과 실시간 동시성을 목표로 하며, 어댑터는 Vulkan·D3D·Metal·WebGPU 네 가지입니다(2026-12-01, 2026-11-26의 3D 뷰포트 범위를 대체). 두 목표의 측정 기준, `wgpu` 기반 어댑터 구현, D3D12 한정, 단계 계획도 같은 날 승인했고 기준 렌더러는 WebGPU입니다. | [제품 범위](https://github.com/hyperish/opale/blob/main/docs/00-overview.md) |
 | hyve #1 | 상태 보존 재시작과 옵트인 네이티브 바이너리 핫패치의 적용 조건을 정했습니다. | [개발 리로드](https://github.com/hyperish/hyve/blob/main/docs/01-dx-and-dsl.md#dev-reload) |
 | orbic #1 | Orbic은 네이티브 HTTP 서버를 제공하고, 앱 운영자가 배포 환경을 선택합니다. 파일 저장은 선택형 어댑터입니다. | [배포와 파일 저장](https://github.com/hyperish/orbic/blob/main/docs/03-adapters-and-pipeline.md#deployment-storage) |
 | serge #1 | 네이티브 동일 디바이스 합성, CPU 픽셀, 웹 캔버스 슬롯을 정했습니다. | [뷰포트 v1](https://github.com/hyperish/serge/blob/main/docs/03-adapters-and-pipeline.md#viewport-v1) |
@@ -20,6 +20,8 @@
 
 결정표 밖에서 Phase 2로 미룬 세 가지 설계도 같은 날짜에 확정했습니다. [Hyve 검증 문법](https://github.com/hyperish/hyve/blob/main/docs/02-architecture.md#validation-rules) · [Orbic HTTP/2·TLS 종단](https://github.com/hyperish/orbic/blob/main/docs/03-adapters-and-pipeline.md#http-origin) · [개발 캐시 하네스](https://github.com/hyperish/orbic/blob/main/docs/01-dx-and-dsl.md#dev-cache)
 
+- **`opale` 제안 승인과 기준 렌더러** (2026-12-01)
+  - 이유 및 내용: 사용자가 "기준 렌더러는 WebGPU로하고 나머진 권고대로 승인"이라고 결정함. Opale 문서의 제안(C4D급 렌더링의 측정 기준, 실시간 동시성의 정의, 네 어댑터를 `serge`와 같은 `wgpu` 위에 두는 구현, D3D를 D3D12로 한정, WebGPU 기본 한도를 기준 경로로 삼는 원칙, 네 단계 계획)을 확정으로 바꿈. 이미지 검증의 기준 렌더러는 외부 렌더러가 아니라 Opale의 WebGPU 어댑터임. 이 결정 뒤에 새로 생긴 항목은 Opale 문서에 제안으로 표시함 (`opale/docs/00`~`05`)
 - **`opale` 제품 범위 재정의** (2026-12-01)
   - 이유 및 내용: 사용자가 Opale을 "뷰포트가 아니라 GPU 연산 기반 렌더링 엔진"으로 정하고, C4D급 렌더링과 실시간 동시성을 함께 챙기는 라이브러리이며 어댑터는 Vulkan·D3D·Metal·WebGPU 네 가지를 지원 목표로 한다고 밝힘. 2026-11-26에 공통 #1로 확정한 "앱·에디터용 실시간 3D 뷰포트" 범위는 이 방향과 달라 대체함. GPU 크레이트 포크를 `serge` 한 벌로 두는 2026-11-24 경계와 `serge` 외부 뷰포트 v1 계약은 그대로 유지함. 두 목표의 측정 기준, 어댑터 구현 방식, 단계별 완료 기준은 Opale 문서에 **제안**으로 둠 (`docs/00`, `05` §1, `opale/docs/00`~`05`)
 
